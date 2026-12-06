@@ -1,4 +1,5 @@
-"""Interface web básica e local para resolver Sudoku usando resolucao_sudoku_sat.py."""
+"""Interface web para mostrar o sudoku, mostra toda a visualização dele em uma pagina web básica, em busca desse ponto a mais pela interface Alexandre"""
+"""Feito por Artur, Alice e Jean"""
 
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
