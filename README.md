@@ -2,11 +2,11 @@
 
 Equipe: 
 
-Artur de Sousa Lima - 578168
+Artur de Sousa Lima - 578168 - artursousa092@gmail.com
 
-Alice Rodrigues Lima Caetano - 583230
+Alice Rodrigues Lima Caetano - 583230 - alicecaetano090518@gmail.com
 
-Jean Oliveira dos Santos - 581312
+Jean Oliveira dos Santos - 581312 - jean.oliveira@alu.ufc.br
 
 
 **Tutorial para rodar:**
