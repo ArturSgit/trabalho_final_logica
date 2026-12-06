@@ -129,3 +129,64 @@ def resolver_sudoku(tabuleiro):
             resolvido[linha][coluna] = valor
 
     return resolvido
+
+def validar_solucao(tabuleiro):
+    """Verifica se um tabuleiro 9x9 completo respeita todas as regras do Sudoku."""
+    esperado = set(range(1, 10))
+
+    for i in range(9):
+        if set(tabuleiro[i]) != esperado:
+            return False
+        if {tabuleiro[r][i] for r in range(9)} != esperado:
+            return False
+
+    for qi in range(0, 9, 3):
+        for qj in range(0, 9, 3):
+            bloco = {
+                tabuleiro[qi + mi][qj + mj]
+                for mi in range(3)
+                for mj in range(3)
+            }
+            if bloco != esperado:
+                return False
+
+    return True
+
+
+def imprimir_sudoku(tabuleiro):
+    """Imprime um tabuleiro 9x9 formatado com divisórias 3x3."""
+    for i, linha in enumerate(tabuleiro):
+        if i % 3 == 0 and i != 0:
+            print("-" * 21)
+        formatada = []
+        for j, valor in enumerate(linha):
+            if j % 3 == 0 and j != 0:
+                formatada.append("|")
+            formatada.append(str(valor) if valor != 0 else ".")
+        print(" ".join(formatada))
+
+
+if __name__ == "__main__":
+    sudoku_enunciado = [
+        [5, 3, 0, 0, 7, 0, 0, 0, 0],
+        [6, 0, 0, 1, 9, 5, 0, 0, 0],
+        [0, 9, 8, 0, 0, 0, 0, 6, 0],
+        [8, 0, 0, 0, 6, 0, 0, 0, 3],
+        [4, 0, 0, 8, 0, 3, 0, 0, 1],
+        [7, 0, 0, 0, 2, 0, 0, 0, 6],
+        [0, 6, 0, 0, 0, 0, 2, 8, 0],
+        [0, 0, 0, 4, 1, 9, 0, 0, 5],
+        [0, 0, 0, 0, 8, 0, 0, 7, 9],
+    ]
+
+    print("Sudoku de entrada:")
+    imprimir_sudoku(sudoku_enunciado)
+    print()
+
+    solucao = resolver_sudoku(sudoku_enunciado)
+    if solucao is None:
+        print("Não existe solução para este Sudoku.")
+    else:
+        print("Sudoku resolvido:")
+        imprimir_sudoku(solucao)
+        print(f"\nSolução válida: {validar_solucao(solucao)}")
