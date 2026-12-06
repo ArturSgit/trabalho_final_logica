@@ -8,7 +8,7 @@ Alice Rodrigues Lima Caetano - 583230 - alicecaetano090518@gmail.com
 
 Jean Oliveira dos Santos - 581312 - jean.oliveira@alu.ufc.br
 
-Link do vídeo: https://drive.google.com/file/d/1w1pv5TGDPT9dCilGYtszEWMzT3_uOGJn/view?usp=sharing
+Link do vídeo: https://youtu.be/fyN9CLh4zX4
 
 **Tutorial para rodar:**
 
