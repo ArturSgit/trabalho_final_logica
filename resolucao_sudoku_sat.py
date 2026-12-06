@@ -1,4 +1,5 @@
-"""Modelagem e resolução de Sudoku usando lógica proposicional (CNF) e python-sat."""
+"""Resolução de sudoku, no caso todos os casos usando da lógica proposicional, usando python-sat."""
+"""Feito Por Alice Rodrigues, Jean Oliveira e Artur de Sousa"""
 
 from pysat.solvers import Glucose4
 
