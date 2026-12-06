@@ -5,7 +5,7 @@ from pysat.solvers import Glucose4
 
 
 def criar_mapeamento():
-    """Cria o mapeamento bidirecional entre proposições e inteiros (1..729).
+    """Cria o mapeamento entre proposições e inteiros (1..729).
 
     Formato da proposição: "{value}_{matrix_i}_{matrix_j}_{quadrant_i}_{quadrant_j}"
     onde:
@@ -31,19 +31,17 @@ def criar_mapeamento():
 
 
 def regras_celulas(mapping_to_int):
-    """Gera cláusulas garantindo exatamente um número (1..9) por célula."""
+    """Gera cláusulas garantindo exatamente um número (1...9) por célula."""
     clauses = []
 
     for qi in range(1, 4):
         for qj in range(1, 4):
             for mi in range(1, 4):
                 for mj in range(1, 4):
-                    # Pelo menos um valor na célula
                     clauses.append([
                         mapping_to_int[f"{v}_{mi}_{mj}_{qi}_{qj}"]
                         for v in range(1, 10)
                     ])
-                    # No máximo um valor na célula
                     for v1 in range(1, 10):
                         for v2 in range(v1 + 1, 10):
                             lit1 = mapping_to_int[f"{v1}_{mi}_{mj}_{qi}_{qj}"]
@@ -54,7 +52,7 @@ def regras_celulas(mapping_to_int):
 
 
 def regras_regioes(mapping_to_int):
-    """Gera cláusulas garantindo os valores 1..9 em quadrantes, linhas e colunas."""
+    """Gera cláusulas garantindo os valores 1..9 em quadrantes/linhas/colunas"""
     clauses = []
 
     # 1. Regra dos quadrantes (blocos 3x3): qi e qj fixos, mi e mj variam
