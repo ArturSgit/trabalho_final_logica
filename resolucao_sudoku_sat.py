@@ -87,3 +87,45 @@ def regras_regioes(mapping_to_int):
                 ])
 
     return clauses
+
+
+def adicionar_entrada(formula, mapping_to_int, tabuleiro):
+    """Adiciona cláusulas unitárias para as células já preenchidas do tabuleiro 9x9."""
+    for linha in range(9):
+        for coluna in range(9):
+            valor = tabuleiro[linha][coluna]
+            if valor != 0:
+                qi = (linha // 3) + 1
+                mi = (linha % 3) + 1
+                qj = (coluna // 3) + 1
+                mj = (coluna % 3) + 1
+                lit = mapping_to_int[f"{valor}_{mi}_{mj}_{qi}_{qj}"]
+                formula.append([lit])
+
+
+def resolver_sudoku(tabuleiro):
+    """Modela e resolve um tabuleiro de Sudoku 9x9 usando Glucose4.
+
+    Retorna uma matriz 9x9 com a solução ou None caso seja insatisfazível.
+    """
+    mapping_to_int, mapping_from_int = criar_mapeamento()
+
+    formula = []
+    formula.extend(regras_celulas(mapping_to_int))
+    formula.extend(regras_regioes(mapping_to_int))
+    adicionar_entrada(formula, mapping_to_int, tabuleiro)
+
+    with Glucose4(bootstrap_with=formula) as solver:
+        if not solver.solve():
+            return None
+        modelo = solver.get_model()
+
+    resolvido = [[0] * 9 for _ in range(9)]
+    for lit in modelo:
+        if lit > 0:
+            valor, mi, mj, qi, qj = map(int, mapping_from_int[lit].split("_"))
+            linha = (qi - 1) * 3 + (mi - 1)
+            coluna = (qj - 1) * 3 + (mj - 1)
+            resolvido[linha][coluna] = valor
+
+    return resolvido
