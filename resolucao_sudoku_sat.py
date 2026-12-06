@@ -50,3 +50,40 @@ def regras_celulas(mapping_to_int):
                             clauses.append([-lit1, -lit2])
 
     return clauses
+
+
+def regras_regioes(mapping_to_int):
+    """Gera cláusulas garantindo os valores 1..9 em quadrantes, linhas e colunas."""
+    clauses = []
+
+    # 1. Regra dos quadrantes (blocos 3x3): qi e qj fixos, mi e mj variam
+    for qi in range(1, 4):
+        for qj in range(1, 4):
+            for v in range(1, 10):
+                clauses.append([
+                    mapping_to_int[f"{v}_{mi}_{mj}_{qi}_{qj}"]
+                    for mi in range(1, 4)
+                    for mj in range(1, 4)
+                ])
+
+    # 2. Regra das linhas: qi e mi fixos, qj e mj variam
+    for qi in range(1, 4):
+        for mi in range(1, 4):
+            for v in range(1, 10):
+                clauses.append([
+                    mapping_to_int[f"{v}_{mi}_{mj}_{qi}_{qj}"]
+                    for qj in range(1, 4)
+                    for mj in range(1, 4)
+                ])
+
+    # 3. Regra das colunas: qj e mj fixos, qi e mi variam
+    for qj in range(1, 4):
+        for mj in range(1, 4):
+            for v in range(1, 10):
+                clauses.append([
+                    mapping_to_int[f"{v}_{mi}_{mj}_{qi}_{qj}"]
+                    for qi in range(1, 4)
+                    for mi in range(1, 4)
+                ])
+
+    return clauses
